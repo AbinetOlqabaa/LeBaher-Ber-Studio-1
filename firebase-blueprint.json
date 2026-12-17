@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private producer account profile for Firebase Auth synchronization.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "languageMode": { "type": "string", "enum": ["en", "am", "bilingual"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "AudiobookProject": {
+      "title": "AudiobookProject",
+      "description": "Top-level Amharic multi-character audiobook production project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "totalChapters": { "type": "integer" },
+        "activeModel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "ttsModel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "languageMode": { "type": "string", "enum": ["en", "am", "bilingual"] },
+        "quotaStatus": { "type": "string", "enum": ["AVAILABLE", "RATE_LIMITED", "EXHAUSTED", "UNKNOWN"] },
+        "lastCheckpointAt": { "type": "string", "maxLength": 64 },
+        "currentTask": { "type": "string", "maxLength": 250 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "totalChapters", "activeModel", "ttsModel", "languageMode", "quotaStatus", "createdAt", "updatedAt"]
+    },
+    "ChapterRecord": {
+      "title": "ChapterRecord",
+      "description": "Per-chapter production state, source checksum, and counts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterNumber": { "type": "integer" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "NOT_STARTED",
+            "INGESTED",
+            "ANALYZED",
+            "VOICE_MAPPED",
+            "SCRIPT_READY",
+            "AUDIO_GENERATING",
+            "AUDIO_GENERATED",
+            "MIXING",
+            "QA_PENDING",
+            "QA_FAILED",
+            "NEEDS_REVIEW",
+            "VERIFIED",
+            "EXPORTED"
+          ]
+        },
+        "checksum": { "type": "string", "maxLength": 128 },
+        "paragraphCount": { "type": "integer" },
+        "wordCount": { "type": "integer" },
+        "segmentCount": { "type": "integer" },
+        "durationSec": { "type": "number" },
+        "sourceFormat": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "ownerId", "chapterNumber", "title", "status", "checksum", "paragraphCount", "wordCount", "segmentCount", "durationSec", "sourceFormat", "createdAt", "updatedAt"]
+    },
+    "CharacterProfile": {
+      "title": "CharacterProfile",
+      "description": "Permanent Character and Voice Bible profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "characterCode": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "canonicalName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "gender": { "type": "string", "maxLength": 40 },
+        "age": { "type": "string", "maxLength": 80 },
+        "voiceId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "speakingSpeed": { "type": "number" },
+        "pitch": { "type": "string", "maxLength": 80 },
+        "isNarrator": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "ownerId", "characterCode", "canonicalName", "gender", "age", "voiceId", "speakingSpeed", "pitch", "isNarrator", "createdAt", "updatedAt"]
+    },
+    "PronunciationEntry": {
+      "title": "PronunciationEntry",
+      "description": "Amharic pronunciation dictionary entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "term": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["CHARACTER_NAME", "PLACE_NAME", "TECHNICAL", "LITERARY", "ACRONYM", "FOREIGN_WORD"] },
+        "phoneticGuide": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "uncertain": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "ownerId", "term", "category", "phoneticGuide", "uncertain", "createdAt", "updatedAt"]
+    },
+    "ProductionCheckpoint": {
+      "title": "ProductionCheckpoint",
+      "description": "Persistent production checkpoint for recovery across accounts or sessions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "phase": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED_QUOTA", "COMPLETED", "ARCHIVED"] },
+        "completedSegments": { "type": "integer" },
+        "failedSegments": { "type": "integer" },
+        "totalSegments": { "type": "integer" },
+        "lastSegmentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "ownerId", "phase", "status", "completedSegments", "failedSegments", "totalSegments", "lastSegmentId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document isolating PII."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/AudiobookProject" },
+      "description": "Audiobook production project owned by authenticated producer."
+    },
+    "/projects/{projectId}/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/ChapterRecord" },
+      "description": "Chapter inventory & production state under a project."
+    },
+    "/projects/{projectId}/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/CharacterProfile" },
+      "description": "Character and Voice Bible entries scoped to a project."
+    },
+    "/projects/{projectId}/pronunciations/{entryId}": {
+      "schema": { "$ref": "#/entities/PronunciationEntry" },
+      "description": "Amharic pronunciation dictionary entries scoped to a project."
+    },
+    "/projects/{projectId}/checkpoints/{checkpointId}": {
+      "schema": { "$ref": "#/entities/ProductionCheckpoint" },
+      "description": "Persistent production checkpoints scoped to a project."
+    }
+  }
+}

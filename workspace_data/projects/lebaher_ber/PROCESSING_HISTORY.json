@@ -1,0 +1,11 @@
+[
+  {
+    "phase": "PHASE 1: Manuscript Ingestion",
+    "chapterNumber": null,
+    "segmentId": null,
+    "level": "SUCCESS",
+    "message": "Synced 62 chapter DOCX manuscripts from /manuscripts (62 sections total, 4,099 paragraphs, 117,489 Amharic words).",
+    "id": "hist_1797467968157_1b8kz",
+    "timestamp": "2026-12-17T00:39:28.158Z"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "projectId": "lebaher_ber",
+  "title": "ለባሕር በር",
+  "totalChapters": 62,
+  "languageMode": "bilingual",
+  "currentPhase": "PHASE 1: Manuscript Ingestion",
+  "currentTask": "Complete 62-section novel ingested (4,099 paragraphs, 117,489 Amharic words)",
+  "isAutonomousRunning": false,
+  "lastCheckpointAt": "2026-12-17T00:39:37.781Z",
+  "lastCompletedSegmentId": null,
+  "totalAudioDurationSec": 0,
+  "totalStorageBytes": 25119597,
+  "pendingTasksCount": 62,
+  "failedSegmentsCount": 0,
+  "quotaRecoveryMessage": null
+}

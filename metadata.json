@@ -1,0 +1,6 @@
+{
+  "name": "LeBaher Ber Studio",
+  "description": "Professional Amharic multi-character literary audiobook production studio with manuscript ingestion, literary analysis, Gemini TTS voice direction, scene-aware sound design, FFmpeg mastering, QA verification, and portable checkpoints.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
